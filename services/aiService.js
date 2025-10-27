@@ -69,7 +69,6 @@ Be encouraging but constructive in your feedback. Focus on helping the user impr
         cleanText = jsonMatch[0];
       }
       
-      console.log('Cleaned response for parsing:', cleanText);
       const analysis = JSON.parse(cleanText);
       
       // Validate the response structure

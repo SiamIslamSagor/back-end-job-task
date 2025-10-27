@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { aiConfig, config } from './config/index.js';
+import { config } from './config/index.js';
 
 // Get __dirname equivalent for ES modules
 const __filename = fileURLToPath(import.meta.url);
@@ -41,7 +41,6 @@ app.use((req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Gemini API Key: ${aiConfig.geminiApiKey}`);
   console.log(`Server is running on port ${PORT}`);
   console.log(`Health check: http://localhost:${PORT}/health`);
 });

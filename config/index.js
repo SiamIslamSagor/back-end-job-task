@@ -31,15 +31,6 @@ export const aiConfig = {
   temperature: 0.7
 };
 
-// Database Configuration (for future use)
-export const dbConfig = {
-  url: process.env.DATABASE_URL || 'postgresql://username:password@localhost:5432/job_task_db',
-  host: process.env.DB_HOST || 'localhost',
-  port: process.env.DB_PORT || 5432,
-  name: process.env.DB_NAME || 'job_task_db',
-  user: process.env.DB_USER || 'username',
-  password: process.env.DB_PASSWORD || 'password'
-};
 
 // API Configuration
 export const apiConfig = {
@@ -70,7 +61,6 @@ export const loggingConfig = {
 export const config = {
   server: serverConfig,
   ai: aiConfig,
-  database: dbConfig,
   api: apiConfig,
   paths: pathsConfig,
   logging: loggingConfig
