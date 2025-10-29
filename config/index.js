@@ -53,7 +53,7 @@ export const apiConfig = {
 // file paths
 export const pathsConfig = {
   dataDir: './data',
-  imagesFile: './public/data/images.json',
+  imagesFile: './data/images.json',
   uploadsDir: './uploads',
   logsDir: './logs'
 };
