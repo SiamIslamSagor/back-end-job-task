@@ -4,31 +4,33 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { config } from './config/index.js';
 
-// Get __dirname equivalent for ES modules
+// ES modules __dirname workaround
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = config.server.port;
 
-
-// Middleware
+// basic middleware setup
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Routes
+// routes
 import analysisRouter from './routes/analysis.js';
 app.use('/api/analysis', analysisRouter);
 
-// Health check endpoint
+import elevenLabsRouter from './routes/elevenlabs.js';
+app.use('/api/elevenlabs', elevenLabsRouter);
+
+// quick health check
 app.get('/health', (req, res) => {
   res.json({ status: 'OK', message: 'Job Task API is running' });
 });
 
-// Error handling middleware
+// catch-all error handler
 app.use((err, req, res, next) => {
-  console.error(err.stack);
+  console.error('Error:', err.stack);
   res.status(500).json({ 
     error: 'Something went wrong!',
     message: err.message 
@@ -41,6 +43,6 @@ app.use((req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+  console.log(`Server running on port ${PORT}`);
   console.log(`Health check: http://localhost:${PORT}/health`);
 });

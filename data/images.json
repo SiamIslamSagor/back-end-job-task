@@ -2,41 +2,26 @@
   {
     "id": "img_001",
     "imageUrl": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500",
-    "description": "A serene mountain landscape with snow-capped peaks stretching across the horizon. The sky is painted in soft pastel colors of pink and orange during what appears to be either sunrise or sunset. A crystal-clear lake reflects the majestic mountains, creating a perfect mirror image. Pine trees dot the lower slopes, and the entire scene is bathed in warm, golden light.",
-    "difficulty": "intermediate",
-    "category": "nature",
-    "keywords": ["mountain", "lake", "sunset", "reflection", "landscape", "nature", "peaceful", "serene"]
+    "description": "Mountains with snow on top and a lake in front. The sky looks pink and orange like sunset. The water shows the mountains like a mirror. There are pine trees around. It looks peaceful."
   },
   {
     "id": "img_002",
     "imageUrl": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=500",
-    "description": "A bustling city street during rush hour with people walking in different directions. Modern skyscrapers tower above the busy sidewalk, their glass facades reflecting the afternoon sunlight. A yellow taxi cab is visible in the traffic, and several pedestrians are carrying briefcases and coffee cups. The atmosphere is energetic and urban, with signs of a thriving metropolitan area.",
-    "difficulty": "beginner",
-    "category": "urban",
-    "keywords": ["city", "street", "people", "buildings", "traffic", "urban", "busy", "rush hour"]
+    "description": "Busy city street with lots of people walking. Big buildings with glass windows. A yellow taxi is in the street. People are carrying bags and coffee. It looks like rush hour."
   },
   {
     "id": "img_003",
     "imageUrl": "https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=500",
-    "description": "A cozy kitchen scene with a wooden dining table set for breakfast. Freshly baked bread sits on a cutting board next to a jar of honey and a bowl of colorful fruits including apples, oranges, and bananas. Sunlight streams through a large window, illuminating the warm, inviting space. A steaming cup of coffee sits on a rustic wooden table, and the overall atmosphere suggests a peaceful morning routine.",
-    "difficulty": "intermediate",
-    "category": "lifestyle",
-    "keywords": ["kitchen", "breakfast", "food", "coffee", "table", "morning", "cozy", "fresh"]
+    "description": "A kitchen with a wooden table. There's bread, honey, and fruit like apples and bananas. Sunlight comes through the window. A cup of coffee is on the table. It looks like breakfast time."
   },
   {
     "id": "img_004",
     "imageUrl": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500",
-    "description": "A group of children playing in a vibrant playground with colorful equipment. The playground features bright red, blue, and yellow structures including slides, swings, and climbing frames. Children are laughing and running around, some climbing on the jungle gym while others swing back and forth. The ground is covered with soft, colorful rubber matting for safety, and the scene is filled with joy and youthful energy.",
-    "difficulty": "beginner",
-    "category": "children",
-    "keywords": ["playground", "children", "playing", "colorful", "equipment", "fun", "swings", "slides"]
+    "description": "Kids playing at a playground. There are slides, swings, and climbing things in red, blue, and yellow colors. Children are laughing and having fun. The ground is soft and colorful."
   },
   {
     "id": "img_005",
     "imageUrl": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500",
-    "description": "A sophisticated art gallery with white walls displaying various paintings and sculptures. Soft, focused lighting illuminates each artwork, creating dramatic shadows and highlights. Visitors are quietly observing the pieces, some standing close to examine details while others step back to appreciate the full composition. The space has a minimalist, modern design with polished concrete floors and high ceilings, creating an atmosphere of contemplation and cultural appreciation.",
-    "difficulty": "advanced",
-    "category": "culture",
-    "keywords": ["gallery", "art", "paintings", "sculptures", "visitors", "lighting", "modern", "culture"]
+    "description": "An art gallery with white walls and paintings. The lighting is soft and focused on the artwork. People are looking at the art quietly. The floor is concrete and the ceiling is high. It has a modern, clean look."
   }
 ]

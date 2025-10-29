@@ -1,23 +1,17 @@
 import { GoogleGenAI } from '@google/genai';
 import { aiConfig } from '../config/index.js';
 
-// Initialize Gemini AI
 const genAI = new GoogleGenAI(aiConfig.geminiApiKey);
 
-/**
- * Analyzes user text against the original image description
- * @param {string} userText - The text written by the user
- * @param {string} originalDescription - The original description from JSON data
- * @returns {Object} Analysis result with score, feedback, and improvements
- */
+// analyze user text against image description using gemini
 async function analyzeText(userText, originalDescription) {
   try {
     const prompt = `
 You are an English proficiency assessment AI. Your task is to evaluate how well a user's description matches an original image description.
 
-ORIGINAL DESCRIPTION: "${originalDescription}"
+Original: "${originalDescription}"
 
-USER'S DESCRIPTION: "${userText}"
+User wrote: "${userText}"
 
 Please analyze the user's description and provide:
 1. A score from 0-100 based on:
@@ -30,7 +24,7 @@ Please analyze the user's description and provide:
 2. Detailed feedback explaining the score
 3. Specific improvement suggestions if the score is not 100
 
-Respond in the following JSON format:
+Return JSON:
 {
   "score": [number between 0-100],
   "feedback": "[detailed explanation of the score and what was done well/poorly]",
@@ -51,19 +45,18 @@ Be encouraging but constructive in your feedback. Focus on helping the user impr
     
     const text = result.candidates[0].content.parts[0].text;
 
-    // Parse the JSON response
+    // parse the json response
     try {
-      // Clean the response text - remove markdown code blocks if present
       let cleanText = text.trim();
       
-      // Remove markdown code blocks
+      // remove markdown code blocks if present
       if (cleanText.startsWith('```json')) {
         cleanText = cleanText.replace(/^```json\s*/, '').replace(/\s*```$/, '');
       } else if (cleanText.startsWith('```')) {
         cleanText = cleanText.replace(/^```\s*/, '').replace(/\s*```$/, '');
       }
       
-      // Try to extract JSON from the response if it's not pure JSON
+      // extract json from response
       const jsonMatch = cleanText.match(/\{[\s\S]*\}/);
       if (jsonMatch) {
         cleanText = jsonMatch[0];
@@ -71,7 +64,7 @@ Be encouraging but constructive in your feedback. Focus on helping the user impr
       
       const analysis = JSON.parse(cleanText);
       
-      // Validate the response structure
+      // validate response
       if (typeof analysis.score !== 'number' || analysis.score < 0 || analysis.score > 100) {
         throw new Error('Invalid score format');
       }
@@ -85,18 +78,18 @@ Be encouraging but constructive in your feedback. Focus on helping the user impr
       console.error('Error parsing AI response:', parseError);
       console.error('Raw response:', text);
       
-      // Fallback response if JSON parsing fails
+      // fallback if parsing fails
       return {
         score: 50,
         feedback: "Unable to parse AI response. Please try again.",
-        improvements: ["Try rephrasing your description", "Check for grammar errors", "Ensure your description is complete"]
+        improvements: ["Try rephrasing your description", "Check for grammar errors", "Make sure your description is complete"]
       };
     }
 
   } catch (error) {
-    console.error('Error in AI analysis:', error);
+    console.error('AI analysis error:', error);
     
-    // Fallback response for API errors
+    // fallback for api errors
     return {
       score: 0,
       feedback: "AI analysis service is currently unavailable. Please try again later.",

@@ -1,24 +1,22 @@
 import express from 'express';
+import { readFileSync } from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { pathsConfig } from '../config/index.js';
 import { analyzeText } from '../services/aiService.js';
 import { getImageData } from '../services/dataService.js';
-import { readFileSync } from 'fs';
-import { fileURLToPath } from 'url';
-import path from 'path';
-import { pathsConfig } from '../config/index.js';
 
 const router = express.Router();
 
-// Get __dirname equivalent for ES modules
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// POST /api/analysis/score
-// Analyzes user input text against image description and returns score with feedback
+// score user's text against image description
 router.post('/score', async (req, res) => {
   try {
+    console.log(req.body);
     const { userText, imageId } = req.body;
 
-    // Validate input
     if (!userText || !imageId) {
       return res.status(400).json({
         error: 'Missing required fields',
@@ -26,7 +24,6 @@ router.post('/score', async (req, res) => {
       });
     }
 
-    // Get image data (description) from JSON file
     const imageData = getImageData(imageId);
     if (!imageData) {
       return res.status(404).json({
@@ -35,7 +32,6 @@ router.post('/score', async (req, res) => {
       });
     }
 
-    // Analyze the text using AI
     const analysisResult = await analyzeText(userText, imageData.description);
 
     res.json({
@@ -53,7 +49,7 @@ router.post('/score', async (req, res) => {
     });
 
   } catch (error) {
-    console.error('Error in analysis:', error);
+    console.error('Analysis error:', error);
     res.status(500).json({
       error: 'Analysis failed',
       message: error.message
@@ -61,8 +57,7 @@ router.post('/score', async (req, res) => {
   }
 });
 
-// GET /api/analysis/images
-// Returns list of available images for testing
+// get list of available images
 router.get('/images', (req, res) => {
   try {
     const imagesPath = path.join(__dirname, '..', pathsConfig.imagesFile);
@@ -73,7 +68,8 @@ router.get('/images', (req, res) => {
         id: img.id,
         imageUrl: img.imageUrl,
         difficulty: img.difficulty,
-        category: img.category
+        category: img.category,
+        description: img.description
       }))
     });
   } catch (error) {

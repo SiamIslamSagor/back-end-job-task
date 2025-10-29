@@ -2,47 +2,55 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-// Get __dirname equivalent for ES modules
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Load environment variables with explicit path
+// load .env file
 const result = dotenv.config({ path: path.join(__dirname, '..', '.env') });
 
-// Debug: Log if environment variables were loaded
 if (result.error) {
   console.error('Error loading .env file:', result.error);
 } else {
-  console.log(`Environment variables loaded: ${Object.keys(result.parsed || {}).length} variables`);
+  console.log(`Loaded ${Object.keys(result.parsed || {}).length} env vars`);
 }
 
-// Server Configuration
+// server settings
 export const serverConfig = {
   port: process.env.PORT || 3000,
   nodeEnv: process.env.NODE_ENV || 'development',
   host: process.env.HOST || 'localhost'
 };
 
-// AI Configuration
+// gemini ai config
 export const aiConfig = {
-  geminiApiKey: process.env.GEMINI_API_KEY || 'your_gemini_api_key_here',
+  geminiApiKey: process.env.GEMINI_API_KEY || 'gemini_api_key_here',
   model: 'gemini-2.5-flash',
   maxTokens: 1000,
   temperature: 0.7
 };
 
+// elevenlabs tts config
+export const elevenLabsConfig = {
+  apiKey: process.env.ELEVENLABS_API_KEY || 'eleven_labs_api_key_here',
+  model: 'eleven_multilingual_v2',
+  // voiceId: '21m00Tcm4TlvDq8ikWAM', // female voice
+  voiceId: 'pqHfZKP75CvOlQylNhV4', // male voice
+  outputFormat: 'mp3',
+  stability: 0.5,
+  similarityBoost: 0.75
+};
 
-// API Configuration
+// api settings
 export const apiConfig = {
   baseUrl: process.env.API_BASE_URL || 'http://localhost:3000',
   corsOrigin: process.env.CORS_ORIGIN || '*',
   rateLimit: {
-    windowMs: 15 * 60 * 1000, // 15 minutes
-    max: 100 // limit each IP to 100 requests per windowMs
+    windowMs: 15 * 60 * 1000, // 15 min
+    max: 100
   }
 };
 
-// File Paths Configuration
+// file paths
 export const pathsConfig = {
   dataDir: './data',
   imagesFile: './data/images.json',
@@ -50,14 +58,14 @@ export const pathsConfig = {
   logsDir: './logs'
 };
 
-// Logging Configuration
+// logging setup
 export const loggingConfig = {
   level: process.env.LOG_LEVEL || 'info',
   format: process.env.LOG_FORMAT || 'combined',
   file: process.env.LOG_FILE || './logs/app.log'
 };
 
-// All configuration combined
+// main config object
 export const config = {
   server: serverConfig,
   ai: aiConfig,
@@ -66,5 +74,4 @@ export const config = {
   logging: loggingConfig
 };
 
-// Export individual configs for convenience
 export default config;

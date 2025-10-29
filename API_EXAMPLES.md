@@ -1,104 +1,83 @@
-# API Usage Examples
+# API Examples
 
-## Using curl commands
+## Basic usage with curl
 
-### 1. Health Check
+Check if server is running:
 ```bash
 curl http://localhost:3000/health
 ```
 
-### 2. Get Available Images
+Get available images:
 ```bash
 curl http://localhost:3000/api/analysis/images
 ```
 
-### 3. Analyze Text
+Score some text:
 ```bash
 curl -X POST http://localhost:3000/api/analysis/score \
   -H "Content-Type: application/json" \
   -d '{
-    "userText": "A beautiful mountain scene with a lake reflecting the peaks",
+    "userText": "A beautiful mountain scene with a lake",
     "imageId": "img_001"
   }'
 ```
 
-## Using JavaScript/Fetch
-
-### 1. Health Check
-```javascript
-fetch('http://localhost:3000/health')
-  .then(response => response.json())
-  .then(data => console.log(data));
+Convert text to speech:
+```bash
+curl -X POST http://localhost:3000/api/elevenlabs/text-to-speech \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Hello world"}'
 ```
 
-### 2. Get Available Images
+## JavaScript examples
+
 ```javascript
-fetch('http://localhost:3000/api/analysis/images')
-  .then(response => response.json())
-  .then(data => console.log(data));
+// Get images
+const images = await fetch('http://localhost:3000/api/analysis/images')
+  .then(res => res.json());
+
+// Score text
+const result = await fetch('http://localhost:3000/api/analysis/score', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    userText: "A beautiful mountain scene",
+    imageId: "img_001"
+  })
+}).then(res => res.json());
+
+console.log(result.data.score); // 85
 ```
 
-### 3. Analyze Text
-```javascript
-const analyzeText = async (userText, imageId) => {
-  const response = await fetch('http://localhost:3000/api/analysis/score', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      userText: userText,
-      imageId: imageId
-    })
-  });
-  
-  const result = await response.json();
-  return result;
-};
-
-// Usage
-analyzeText("A beautiful mountain scene with a lake reflecting the peaks", "img_001")
-  .then(result => console.log(result));
-```
-
-## Using Python requests
+## Python example
 
 ```python
 import requests
 
-# Health check
-response = requests.get('http://localhost:3000/health')
-print(response.json())
-
 # Get images
-response = requests.get('http://localhost:3000/api/analysis/images')
-print(response.json())
+images = requests.get('http://localhost:3000/api/analysis/images').json()
 
-# Analyze text
-data = {
-    "userText": "A beautiful mountain scene with a lake reflecting the peaks",
+# Score text
+result = requests.post('http://localhost:3000/api/analysis/score', json={
+    "userText": "A beautiful mountain scene",
     "imageId": "img_001"
-}
-response = requests.post('http://localhost:3000/api/analysis/score', json=data)
-print(response.json())
+}).json()
+
+print(f"Score: {result['data']['score']}")
 ```
 
-## Sample Response
+## Sample response
 
 ```json
 {
   "success": true,
   "data": {
     "imageId": "img_001",
-    "imageUrl": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500",
-    "originalDescription": "A serene mountain landscape with snow-capped peaks...",
-    "userText": "A beautiful mountain scene with a lake reflecting the peaks",
     "score": 85,
     "feedback": "Good description! You captured the main elements...",
     "improvements": [
       "Try to include more specific details about the lighting",
-      "Consider mentioning the colors you see",
-      "Add more descriptive adjectives"
+      "Consider mentioning the colors you see"
     ],
     "timestamp": "2024-01-01T12:00:00.000Z"
   }
